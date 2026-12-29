@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogIn</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f0f0;
+        }
+
+        /* ── Container slides up on load ── */
+        .container {
+            width: 1000px;
+            height: 500px;
+            display: flex;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: -1px 0px 5px 1px #DBD3D3, -1px 0px 5px 1px #323236;
+            animation: containerIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes containerIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ── Left: Log In panel ── */
+        .log_in {
+            width: 50%;
+            background-color: #DBD3D3;
+            padding: 40px;
+            text-align: center;
+            color: #323236;
+            border: 1px solid #b0b0ba;
+            border-top-left-radius: 30px;
+            border-bottom-left-radius: 30px;
+        }
+
+        .log_in h1 {
+            margin-top: 20px;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeDown 0.5s ease 0.4s forwards;
+        }
+
+        .log_in input {
+            width: 80%;
+            padding: 12px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            opacity: 0;
+            transition: box-shadow 0.2s;
+        }
+
+        .log_in input:focus {
+            box-shadow: 0 0 0 3px rgba(50, 50, 54, 0.15);
+        }
+
+        .log_in input:nth-of-type(1) { animation: fadeUp 0.45s ease 0.55s forwards; }
+        .log_in input:nth-of-type(2) { animation: fadeUp 0.45s ease 0.65s forwards; }
+        .log_in input:nth-of-type(3) { animation: fadeUp 0.45s ease 0.75s forwards; }
+
+        .login-btn {
+            margin-top: 70px;
+            padding: 12px 40px;
+            border: 2px solid #323236;
+            background-color: #f0f0f0;
+            color: #323236;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, transform 0.2s;
+            opacity: 0;
+            animation: fadeUp 0.45s ease 0.9s forwards;
+        }
+
+        .login-btn:hover {
+            background-color: #323236;
+            color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        /* ── Right: Sign Up panel ── */
+        .sign_up {
+            width: 50%;
+            background-color: #323236;
+            padding: 40px;
+            text-align: center;
+            border: 5px solid #b0b0ba;
+            border-radius: 0px 30px 30px 0px;
+            color: #DBD3D3;
+        }
+
+        .sign_up img {
+            width: 50%;
+            height: 50%;
+            margin-bottom: 0;
+            opacity: 0;
+            animation: spinIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+        }
+
+        @keyframes spinIn {
+            from {
+                opacity: 0;
+                transform: rotate(-15deg) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: rotate(0deg) scale(1);
+            }
+        }
+
+        .sign_up h1 {
+            margin-top: 0;
+            opacity: 0;
+            animation: fadeDown 0.5s ease 0.65s forwards;
+        }
+
+        .sign_up p {
+            margin: 50px 0;
+            font-size: 14px;
+            opacity: 0;
+            animation: fadeDown 0.5s ease 0.8s forwards;
+        }
+
+        .signup-btn {
+            margin-top: 0px;
+            color: #DBD3D3;
+            padding: 12px 40px;
+            border: 2px solid gray;
+            background: transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+            opacity: 0;
+            animation: fadeDown 0.45s ease 0.95s forwards;
+        }
+
+        .signup-btn:hover {
+            background: rgba(219, 211, 211, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* ── Shared keyframes ── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* responsive */
+
+    /* tablet */
+
+    @media (max-width: 768px) {
+
+    .container {
+        width: 90%;
+        height: auto;
+        flex-direction: column;
+        border-radius: 20px;
+    }
+
+    .log_in {
+        width: 100%;
+        border-radius: 20px 20px 0 0;
+        border-bottom: none;
+        padding: 30px 24px;
+    }
+
+    .sign_up {
+        width: 100%;
+        border-radius: 0 0 20px 20px;
+        border: none;
+        padding: 30px 24px;
+    }
+
+    .log_in h1 {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+
+    .log_in input {
+        width: 90%;
+        margin: 12px 0;
+    }
+
+    .login-btn {
+        margin-top: 24px;
+    }
+
+    .sign_up img {
+        width: 35%;
+        height: auto;
+    }
+
+    .sign_up p {
+        margin: 20px 0;
+    }
+}
+
+/* phone */
+
+@media (max-width: 480px) {
+
+    body {
+        align-items: flex-start;
+        padding: 20px 0;
+    }
+
+    .container {
+        width: 95%;
+    }
+
+    .log_in,
+    .sign_up {
+        padding: 24px 16px;
+    }
+
+    .log_in h1,
+    .sign_up h1 {
+        font-size: 1.5rem;
+    }
+
+    .log_in input {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .login-btn,
+    .signup-btn {
+        padding: 10px 28px;
+        font-size: 13px;
+    }
+
+    .sign_up img {
+        width: 28%;
+    }
+
+    .sign_up p {
+        font-size: 12px;
+        margin: 16px 0;
+    }
+}
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="log_in">
+        <h1>Log In</h1>
+
+        <input type="text" placeholder="Username">
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Password">
+
+        <a href="mainpage.html"><button class="login-btn">Log In</button></a>
+    </div>
+
+    <div class="sign_up">
+        <img src="P_Logo.png">
+        <h1>Hello, Explorer!!</h1>
+        <p>Register with your personal details to use<br>all of site features</p>
+        <a href="index.html"><button class="signup-btn">Sign Up</button></a>
+    </div>
+
+</div>
+
+</body>
+</html>
